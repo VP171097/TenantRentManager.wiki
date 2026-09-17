@@ -33,14 +33,14 @@ A single Supabase Auth user can have **both an email and a phone number** as rea
 `electricity_readings` is the single source of truth: one row per tenant per billing month, with `previous_reading`/`current_reading` and generated columns for `units_consumed`/`amount`. A row is written **every month**, including months where the owner chooses "skip / carry forward" (flagged `is_billed = false`), so the next real bill always has an accurate previous reading to work from — this is what several early-session bugs (previous reading resetting to 0) were actually about.
 
 ## Key directories
-src/
-  pages/            one file per route
-  pages/tenant/      tenant-portal-specific pages
-  components/        shared UI (forms, cards, modals, etc.)
-  components/forms/  React Hook Form + Zod forms
-  services/           thin wrappers around supabase-js calls, one per domain
-  hooks/              useAuth, useTheme, etc.
-  utils/              PDF generation, money formatting, route metadata, etc.
-supabase/
-  migrations/         numbered .sql files, run in order
-  functions/          Edge Functions, one self-contained file each
+- `src/`
+  - `pages/` — one file per route
+  - `pages/tenant/` — tenant-portal-specific pages
+  - `components/` — shared UI (forms, cards, modals, etc.)
+  - `components/forms/` — React Hook Form + Zod forms
+  - `services/` — thin wrappers around supabase-js calls, one per domain
+  - `hooks/` — useAuth, useTheme, etc.
+  - `utils/` — PDF generation, money formatting, route metadata, etc.
+- `supabase/`
+  - `migrations/` — numbered .sql files, run in order
+  - `functions/` — Edge Functions, one self-contained file each
