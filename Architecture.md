@@ -34,13 +34,13 @@ A single Supabase Auth user can have **both an email and a phone number** as rea
 
 ## Key directories
 src/
-pages/ one file per route
-pages/tenant/ tenant-portal-specific pages
-components/ shared UI (forms, cards, modals, etc.)
-components/forms/ React Hook Form + Zod forms
-services/ thin wrappers around supabase-js calls, one per domain
-hooks/ useAuth, useTheme, etc.
-utils/ PDF generation, money formatting, route metadata, etc.
+  pages/            one file per route
+  pages/tenant/      tenant-portal-specific pages
+  components/        shared UI (forms, cards, modals, etc.)
+  components/forms/  React Hook Form + Zod forms
+  services/           thin wrappers around supabase-js calls, one per domain
+  hooks/              useAuth, useTheme, etc.
+  utils/              PDF generation, money formatting, route metadata, etc.
 supabase/
-migrations/ numbered .sql files, run in order
-functions/ Edge Functions, one self-contained file each
+  migrations/         numbered .sql files, run in order
+  functions/          Edge Functions, one self-contained file each
