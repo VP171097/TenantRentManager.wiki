@@ -41,6 +41,13 @@ Every file in `supabase/migrations/`, run once in the Supabase SQL Editor, in th
 | 035 | `035_move_out_options.sql` | Move-out settlement: editable final reading, choice of rent/electricity/both to bill. |
 | 036 | `036_co_owners.sql` | **Major feature:** co-owners — a manager flagged `is_co_owner` gets full, automatic access to everything, no per-property permission setup. |
 | 037 | `037_contact_messages.sql` | Public Contact Us form storage (insert-only, anonymous). |
+| 038 | `038_fix_schema_drift.sql` | Brings two long-standing untracked changes into the numbered history: adds `rooms.electricity_rate` (previously only applied via a standalone `add_room_electricity.sql` script, now deleted), and widens the `expenses.category` check constraint to permit `'cleaning'`, which the UI already offered but the database was silently rejecting. |
+
+## Resolved schema drift (historical note)
+
+Before migration 038, two gaps existed between the live/expected schema (what the app code assumed) and the numbered migration history: `rooms.electricity_rate` was only ever applied via a standalone, unversioned `add_room_electricity.sql` script at the repo root, and the `'cleaning'` expense category was accepted by the UI and client-side validation but rejected by the database's `CHECK` constraint from migration 016 — a live bug, not just a documentation gap. Migration 038 fixes both, and the standalone script has been deleted now that its change is properly tracked.
+
+**Do not run** `fix_invite_links.sql` (repository root, outside `supabase/migrations/`) to "fix" anything invite-related — it's a superseded, pre-co-owner script. Its `fn_generate_manager_invite` authorizes only `owner_id = auth.uid()`, with no co-owner check, so applying it after migration 036 would silently block co-owners from generating manager invites again.
 
 ## Notable bug fixes worth knowing about
 
